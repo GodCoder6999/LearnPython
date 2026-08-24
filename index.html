@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyPath &mdash; Python from zero to backend engineer</title>
+<meta name="description" content="A free, interactive Python course: curated YouTube lessons paired with an in-browser Python IDE and auto-graded exercises.">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+</head>
+<body>
+
+<div class="landing-wrap">
+
+  <nav class="top-nav">
+    <a class="brand" href="index.html"><span class="brand-mark">Py</span> PyPath</a>
+    <div>
+      <a class="btn btn-ghost" href="#curriculum">Curriculum</a>
+      <a class="btn" href="learn.html">Start learning</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Learn Python properly.<br><span class="grad">Then build the backend.</span></h1>
+    <p>
+      Hand-picked video lessons from the best Python teachers on YouTube, ordered into one
+      coherent path &mdash; and after most lessons, a real Python IDE in your browser with
+      exercises that check themselves.
+    </p>
+    <div class="hero-cta">
+      <a class="btn" href="learn.html">Start with lesson 1 &rarr;</a>
+      <a class="btn btn-ghost" href="#curriculum">See the full path</a>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Curated, not collected</h3>
+        <p>Every video is picked and sequenced. No 40-hour playlist where lesson 3 assumes lesson 30.</p>
+      </div>
+      <div class="feature">
+        <h3>Real Python, in the tab</h3>
+        <p>Exercises run on CPython compiled to WebAssembly. Imports, classes, asyncio and the stdlib all work. Nothing to install.</p>
+      </div>
+      <div class="feature">
+        <h3>Checked automatically</h3>
+        <p>Each exercise ships with assertions. Press <code>Ctrl+Enter</code> and find out immediately whether you got it right.</p>
+      </div>
+      <div class="feature">
+        <h3>Ends in a job skill</h3>
+        <p>The path finishes on Flask, Django, FastAPI, SQL, Docker and deployment &mdash; not on a printed triangle of stars.</p>
+      </div>
+      <div class="feature">
+        <h3>Progress that sticks</h3>
+        <p>Completed lessons, solved exercises and your code are saved in your browser. Close the tab and come back.</p>
+      </div>
+      <div class="feature">
+        <h3>Free and offline-friendly</h3>
+        <p>No account, no paywall, no tracking. Static files you can host anywhere or run from disk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <h2>The path</h2>
+    <div class="track-cards" id="track-cards"></div>
+  </section>
+
+  <section>
+    <h2>Source playlists</h2>
+    <ul class="playlist-list" id="playlists"></ul>
+  </section>
+
+  <footer class="site-footer">
+    <p>
+      PyPath links to publicly available YouTube videos; all video content belongs to its
+      creators. Exercises, notes and the site are original.
+    </p>
+  </footer>
+</div>
+
+<script src="assets/js/curriculum.js?v=2"></script>
+<script>
+  (function () {
+    const tracks = CURRICULUM.tracks;
+    const lessons = LESSON_INDEX.length;
+    const backendLessons = tracks
+      .filter((t) => t.level === "Backend")
+      .reduce((n, t) => n + t.lessons.length, 0);
+
+    const stats = [
+      [tracks.length, "modules"],
+      [lessons, "video lessons"],
+      [TOTAL_EXERCISES, "coded exercises"],
+      [backendLessons, "backend lessons"]
+    ];
+    document.getElementById("stats").innerHTML = stats
+      .map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`)
+      .join("");
+
+    document.getElementById("track-cards").innerHTML = tracks
+      .map((track) => {
+        const ex = track.lessons.reduce((n, l) => n + l.exercises.length, 0);
+        const first = track.lessons[0];
+        return `
+          <a class="track-card" href="learn.html#/lesson/${first.id}">
+            <span class="pill pill-${track.level.toLowerCase()}">${track.level}</span>
+            <h3>${track.title}</h3>
+            <p>${track.blurb}</p>
+            <span class="meta"><span>${track.lessons.length} lessons</span><span>${ex} exercises</span></span>
+          </a>`;
+      })
+      .join("");
+
+    document.getElementById("playlists").innerHTML = CURRICULUM.playlists
+      .map(
+        (p) => `<li>
+            <a href="https://www.youtube.com/playlist?list=${p.id}" target="_blank" rel="noopener">${p.title}</a>
+            <br><small>${p.note}</small>
+          </li>`
+      )
+      .join("");
+  })();
+</script>
+</body>
+</html>

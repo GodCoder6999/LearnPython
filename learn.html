@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyPath — Learn</title>
+<meta name="description" content="Interactive Python course: curated video lessons with an in-browser Python IDE and auto-checked exercises.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+</head>
+<body class="learn">
+
+<header class="app-bar">
+  <button id="sidebar-toggle" class="btn btn-ghost" aria-label="Toggle lesson list">&#9776;</button>
+  <a class="brand" href="index.html"><span class="brand-mark">Py</span> PyPath</a>
+  <div class="progress-wrap">
+    <div class="progress-track"><div id="progress-fill"></div></div>
+    <span id="progress-label">&mdash;</span>
+  </div>
+  <span id="runtime-status" class="runtime-status">Runtime idle</span>
+  <button id="reset-progress" class="btn btn-ghost">Reset</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <input id="search" name="search" type="search" placeholder="Search lessons&hellip;" autocomplete="off">
+    <nav id="track-nav"></nav>
+  </aside>
+  <main id="lesson" class="content"></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="assets/js/curriculum.js?v=2"></script>
+<script src="assets/js/ide.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
+</body>
+</html>
